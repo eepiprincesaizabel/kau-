@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css"></limk>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kauã</title>
+</head>
+<body>
+ <h1>hilux</h1>
+ <h6>saveiro</h6>
+ <p>Hilux 2.8 Diesel (Nova): Chega a aproximadamente 180 km/h.
+<em></em>
+<em>Hilux 2.7<em></em> Flex: Atinge cerca de 165 km/h.
+Modelos Antigos (ex: 1998): Têm velocidade máxima menor,&it; em torno de 133 km/h. 
+Webmotors
+Webmotors
+ +3
+2. Consumo (Quantos km faz por litro)
+O rendimento depende do combustível e do terreno: 
+Diesel 2.8 (Automática): Faz cerca de 9,3 km/l na cidade e 11,2 km/l <br>na estrada.
+Flex 2.7: O consumo é mais elevado, fazendo cerca de 7 km/l na cidade e 8,6 km/l na estrada com gasolina (no álcool esses números caem).</p>
+<hr>
+<div class="minha imagem">
+<img src="https://www.toyotacomunica.com.br/wp-content/uploads/2024/11/Hilux_SRX-Plus_3.jpg"alt="hilux preta"width="300"height="200">
+</div>
+<a href="https://clickpetroleoegas.com.br/as-5-melhores-hilux-no-brasil-as-versoes-ouro-de-custo-beneficio-que-a-maioria-nao-acha-btl96/">clique aqui pra ver as melhores hilux</a>
+<ol>
+<li>hilux</li>
+<li>trilha</li>
+<li>hilux chumbo</li>
+<ol>
+<form id="meuFormulario">
+  <label>qual seu carro preferido </label>
+  <input type="nomealuno"
+  <input type="text"name="hilux" placeholder="digite seu nome aqui">
+  <button type="submit">enviar</button>
+</form>
+<img id="minhalampada" src="https://www.w3schools.com/js/pic_bulboff.gif"width="100">
+<br><br>
+<button onclick="ligar()">ligar</button>
+<button onclick="desligar()">desligar</button>
+<hr>
+<h3>Área de Controle: Atualizar ou Apagar</h3>
+
+<label>Quem você quer alterar/apagar?</label>
+<input type="text" id="nomeBusca" placeholder="Digite o nome exato (Ex: João)">
+
+<br><br>
+
+<label>Se for atualizar, qual a NOVA comida?</label>
+<input type="text" id="comidaAtualizada" placeholder="Nova comida">
+
+<br><br>
+<div class="caixa">
+    <h3>1. Fazer um Novo Pedido (POST)</h3>
+    
+    <label>Seu Nome:</label><br>
+    <input type="text" id="campoNome" placeholder="Ex: João"><br>
+    
+    <label>Comida Favorita:</label><br>
+    <input type="text" id="campoComida" placeholder="Ex: Pizza"><br>
+    
+    <button onclick="fazerPedido()">Salvar no Banco (POST)</button>
+  </div>
+
+<button onclick="atualizarPedido()">Atualizar (PATCH)</button>
+<button onclick="apagarPedido()">Apagar (DELETE)</button>
+</body>
+
+<script>
+  function fazerPedido() {
+      let nomeDigitado = document.getElementById("campoNome").value;
+      let comidaDigitada = document.getElementById("campoComida").value;
+
+      fetch('https://sheetdb.io/api/v1/fqgoikvtp50ey', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          nome: nomeDigitado, 
+          comida: comidaDigitada 
+        })
+      })
+      .then(resposta => {
+        alert("Sucesso! (POST concluído - Verifique a Planilha)");
+        // Limpa os campos após enviar
+        document.getElementById("campoNome").value = "";
+        document.getElementById("campoComida").value = "";
+      });
+    }
+  function atualizarPedido() {
+  // 1. Pegamos quem queremos mudar e qual a comida nova
+  let nome = document.getElementById("nomeBusca").value;
+  let comidaNova = document.getElementById("comidaAtualizada").value;
+  
+  // 2. Colocamos o nome direto na URL para o SheetDB achar a linha!
+  let url = `https://sheetdb.io/api/v1/fqgoikvtp50ey/nome/${nome}`;
+  
+  // 3. Arrumamos a bandeja do garçom com a nova comida
+  let dadosNovos = {
+    comida: comidaNova
+  };
+
+  // 4. Chamamos o garçom passando o método PATCH
+  fetch(url, {
+    method: "PATCH", 
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dadosNovos) // O corpo da mensagem escondido
+  })
+  .then(resposta => {
+    alert("Prato atualizado com sucesso!");
+  });
+}
+
+function apagarPedido() {
+  // 1. Pegamos o nome de quem queremos apagar da planilha
+  let nome = document.getElementById("nomeBusca").value;
+  
+  // 2. O link exato apontando para a pessoa
+  let url = `https://sheetdb.io/api/v1/fqgoikvtp50ey/nome/${nome}`;
+
+  // 3. Chamamos o garçom e apenas gritamos: DELETE!
+  fetch(url, {
+    method: "DELETE"
+  })
+  .then(resposta => {
+    alert("Pedido cancelado e apagado da planilha!");
+  });
+}
+ var form = document.getElementById('meuFormulario');
+  
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // Impede a página de recarregar
+    
+    // Fazendo o POST (Enviando o pedido para o garçom)
+    fetch('_AQUI', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        "nome": document.getElementById("nomeAluno").value,
+        "comida": document.getElementById("comidaAlvo").value
+      })
+    })
+    .then(response => response.json())
+    .then(dados => {
+        alert("Sucesso! Olhe a sua planilha agora!");
+    });
+  });
+  var form = document.getElementById('meuFormulario');
+  
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // Impede a página de recarregar
+    
+    // Fazendo o POST (Enviando o pedido para o garçom)
+    fetch('https://sheetdb.io/api/v1/am61arly0tauv', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        "nome": document.getElementById("nomeAluno").value,
+        "comida": document.getElementById("comidaAlvo").value
+      })
+    })
+    .then(response => response.json())
+    .then(dados => {
+        alert("Sucesso! Olhe a sua planilha agora!");
+    });
+  });
+  function ligar(){
+    document.getElementById("minhalampada").src ="https://www.w3schools.com/js/pic_bulbon.gif";}
+function desligar(){
+  document.getElementById("minhalampada").src ="https://www.w3schools.com/js/pic_bulboff.gif"
+}
+</script>
+</html>
